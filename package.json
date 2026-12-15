@@ -1,12 +1,12 @@
 {
   "name": "tctrk-streetwear",
   "version": "1.0.0",
-  "description": "",
+  "description": "Tienda de streetwear con Next.js, Stripe Checkout y Supabase",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "build:site": "node scripts/build-worker.mjs"
+    "test": "node --test"
   },
   "keywords": [],
   "type": "module",
@@ -17,7 +17,9 @@
     "react-dom": "^19.3.1",
     "stripe": "^23.2.0"
   },
-  "devDependencies": {
-    "esbuild": "^0.28.2"
+  "author": "Andres De La Torre F.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
   }
 }

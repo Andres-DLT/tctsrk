@@ -19,8 +19,19 @@ El catálogo de muestra y la bolsa funcionan sin credenciales. Para iniciar un p
 
 Añade una prenda en dos tallas distintas y cambia la cantidad de una de ellas. Al continuar, Stripe debe mostrar las dos tallas, sus precios y el total en MXN. Completa la compra en modo de prueba y comprueba que existe una fila en `orders` con ambas variantes y la dirección de entrega. El servidor calcula el total con los precios del catálogo y el webhook registra cada sesión pagada una sola vez.
 
-## Despliegue
+## Pruebas
 
-Usa `npm run build` y `npm start` en un servidor compatible con Next.js. Para Sites, `npm run build:site` genera el frontend y empaqueta los endpoints y los recursos en un Worker.
+`npm test` cubre la API sin red: catálogo, validación de la bolsa, precio tomado del catálogo y no del cliente, límite de intentos de pago, firma del webhook y formato del id de pedido. El CI de GitHub Actions ejecuta las pruebas, el build y una auditoría de dependencias en cada push.
 
-Configura las variables de entorno en el alojamiento y fija `SITE_URL` al origen HTTPS definitivo. Registra `checkout.session.completed` en Stripe para la URL pública `/api/webhook`. Verifica una compra de prueba y su pedido en Supabase antes de activar las credenciales de producción. Las imágenes, las prendas y los precios de esta colección son de muestra.
+## Despliegue en Vercel
+
+1. Importa el repositorio en Vercel. Detecta Next.js y no necesita configuración extra.
+2. Añade las variables de `.env.example` en *Settings → Environment Variables* y fija `SITE_URL` al dominio HTTPS final.
+3. En Stripe, registra el evento `checkout.session.completed` para `https://<tu-dominio>/api/webhook` y copia el secreto de firma en `STRIPE_WEBHOOK_SECRET`.
+4. Haz una compra de prueba y comprueba el pedido en Supabase antes de activar las claves de producción.
+
+El sitio envía cabeceras de seguridad desde `next.config.mjs` y limita a 10 intentos de pago por minuto e IP. Las imágenes, las prendas y los precios de esta colección son de muestra.
+
+## Licencia
+
+MIT © 2026 Andres De La Torre F. Consulta [LICENSE](LICENSE). Las fuentes Barlow se distribuyen con la licencia SIL Open Font License ([OFL.txt](public/fonts/OFL.txt)).

@@ -4,3 +4,7 @@ out/
 dist/
 .env*
 !.env.example
+
+# Archivos de agentes que algunas herramientas generan en desarrollo
+AGENTS.md
+CLAUDE.md
