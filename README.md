@@ -4,6 +4,19 @@
 
 Tienda de streetwear en español con Next.js, Stripe Checkout y Supabase. La colección de muestra incluye sudadera, playera, pantalón cargo y gorra. Los precios se muestran en pesos mexicanos y se almacenan en centavos.
 
+![Campaña de la colección TCT$RK](public/shop/campaign.jpg)
+
+## Prueba guiada
+
+Añade **Hoodie Sombra** en M. Al pasar de una a dos unidades el subtotal cambia de **1,190 a 2,380 MXN**. Cambia la talla para crear otra variante. Vacía la bolsa sin pagar. Este recorrido comprueba el escaparate. La integración de cobro se verifica por separado en modo de prueba.
+
+```mermaid
+flowchart LR
+  A["Bolsa"] --> B["API de Next.js"] --> C["Stripe Checkout"] --> D["Webhook firmado"] --> E["Pedido en Supabase"]
+```
+
+La [API](lib/api.js) comprueba que la talla exista y admite de 1 a 10 unidades por variante. Obtiene el precio del catálogo y genera la sesión en centavos. El regreso del navegador a la tienda no confirma el pago. El webhook valida la firma y el estado de la sesión, y utiliza `session_id` para evitar pedidos duplicados. [Esquema SQL](supabase/setup.sql) · [Pruebas de la API](tests/api.test.js)
+
 ## Desarrollo local
 
 1. Con Node.js 22.12 o posterior, ejecuta `npm ci`.
