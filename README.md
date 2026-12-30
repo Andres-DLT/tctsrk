@@ -1,10 +1,10 @@
 # TCT$RK
 
-[Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de tctsrk](https://andres-dlt.github.io/?lang=es&q=tctsrk)
+**[Explorar la colección](https://tctsrk.andresdlt.chatgpt.site)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=tctsrk)
+
+Elige una talla y cambia la cantidad en la bolsa. La interfaz calcula el subtotal visible y el servidor consulta el catálogo para preparar el pago con precios de confianza. Puedes explorar la tienda y detenerte antes de ingresar datos de pago.
 
 [Código](#guía-del-código) · [Inicio local](#desarrollo-local) · [Prueba de compra](#prueba-de-compra) · [Pruebas](#pruebas)
-
-[Abre la tienda TCT$RK](https://tctsrk.andresdlt.chatgpt.site).
 
 Tienda de streetwear en español con Next.js, Stripe Checkout y Supabase. La colección de muestra incluye sudadera, playera, pantalón cargo y gorra. Los precios se muestran en pesos mexicanos y se almacenan en centavos.
 
