@@ -2,6 +2,8 @@
 
 [Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de tctsrk](https://andres-dlt.github.io/?lang=es&q=tctsrk)
 
+[Código](#guía-del-código) · [Inicio local](#desarrollo-local) · [Prueba de compra](#prueba-de-compra) · [Pruebas](#pruebas)
+
 [Abre la tienda TCT$RK](https://tctsrk.andresdlt.chatgpt.site).
 
 Tienda de streetwear en español con Next.js, Stripe Checkout y Supabase. La colección de muestra incluye sudadera, playera, pantalón cargo y gorra. Los precios se muestran en pesos mexicanos y se almacenan en centavos.
@@ -11,6 +13,10 @@ Tienda de streetwear en español con Next.js, Stripe Checkout y Supabase. La col
 ## Guía del código
 
 La tienda de ropa TCT$RK usa el catálogo de [`lib/catalog.json`](lib/catalog.json) y las rutas de [`pages/api/`](pages/api/). Verifica que el pedido use los precios del servidor y contrasta su registro con el esquema de [`supabase/`](supabase/). Usa el modo de prueba de Stripe.
+
+### Comprobación práctica
+
+Si Stripe completa una compra de prueba pero el pedido no aparece, revisa la entrega del evento `checkout.session.completed` a `/api/webhook`. Comprueba que el secreto de firma corresponde al destino local. Evita reutilizar claves reales en la prueba.
 
 ## Prueba guiada
 
