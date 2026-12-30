@@ -1,6 +1,6 @@
 # TCT$RK
 
-**[Explorar la colección](https://tctsrk.andresdlt.chatgpt.site)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=tctsrk)
+**[Explorar la colección](https://tctsrk.andresdlt.chatgpt.site)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=tctsrk) · [English guide](README.en.md)
 
 Elige una talla y cambia la cantidad en la bolsa. La interfaz calcula el subtotal visible y el servidor consulta el catálogo para preparar el pago con precios de confianza. Puedes explorar la tienda y detenerte antes de ingresar datos de pago.
 
